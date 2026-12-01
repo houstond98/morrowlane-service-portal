@@ -2,5 +2,9 @@ node_modules/
 .next/
 .netlify/
 .env
-.env.local
+.env.*
+!.env.example
 .DS_Store
+/data/requests.csv
+/data/requests.csv.*.tmp
+/data/morrowlane-requests.csv
