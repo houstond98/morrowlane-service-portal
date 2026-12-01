@@ -29,7 +29,10 @@ export async function GET() {
       }
     }
 
-    return Response.json(summary, { status: 200 });
+    return Response.json(summary, {
+      status: 200,
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("Could not load the request summary:", error);
     return Response.json({ error: "Could not load the request summary." }, { status: 500 });

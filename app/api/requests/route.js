@@ -14,7 +14,10 @@ function badRequest(error) {
 export async function GET() {
   try {
     const requests = await listRequests();
-    return Response.json({ requests }, { status: 200 });
+    return Response.json({ requests }, {
+      status: 200,
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("Could not load requests:", error);
     return Response.json({ error: "Could not load requests." }, { status: 500 });
